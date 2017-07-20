@@ -3,7 +3,7 @@ Open up 'src' directories in both projects in your favorite diff viewer.
 Most of those differences are just brand-related strings.  
 
 1. Addon Information - [install.rdf](../tree/master/src/install.rdf)  
-```javascript
+```xml
  <em:name>JonDoFox</em:name>  
  <em:creator>JonDos GmbH</em:creator>  
  <em:id>info@jondos.de</em:id>  
@@ -47,7 +47,7 @@ torbutton-new-identity, torbutton-new-circuit, torbutton-cookie-protector, torbu
 6. Replace icons [/src/chrome/skin](../tree/master/src/chrome/skin)  
 
 7. Other brand-related strings can be changed automatically.
-```
+```bash
  git grep -l 'About Torbutton' | xargs sed -i 's/About Torbutton/About JonDo addon/g'
  git grep -l 'About Tor Browser' | xargs sed -i 's/About Tor Browser/About JonDoBrowser/g'
  git grep -l 'About Tor' | xargs sed -i 's/About Tor/About JonDoBrowser/g'
