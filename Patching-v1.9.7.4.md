@@ -1,8 +1,21 @@
-Differences between Jondobutton and Torbutton can easily be seen by comparing their source codes.  
+Differences between Jondobutton and Torbutton can easily be seen by comparing their source codes. (Please compare the same version, e.g., `git checkout 1.9.7.4` in torbutton, `git checkout 1.9.7.4-jondo` in JonDoButton)  
 Open up 'src' directories in both projects in your favorite diff viewer.  
-Most of those differences are just brand-related strings.  
 
-1. Addon Information - [install.rdf](../tree/master/src/install.rdf)  
+1. Most of those differences are just brand-related strings.  
+These strings can be changed automatically.
+```bash
+ git grep -l 'About Torbutton' | xargs sed -i 's/About Torbutton/About JonDo addon/g'
+ git grep -l 'About Tor Browser' | xargs sed -i 's/About Tor Browser/About JonDoBrowser/g'
+ git grep -l 'About Tor' | xargs sed -i 's/About Tor/About JonDoBrowser/g'
+ git grep -l 'TorBrowser' | xargs sed -i 's/TorBrowser/JonDoBrowser/g'
+ git grep -l 'Tor Browser' | xargs sed -i 's/Tor Browser/JonDoBrowser/g'
+ git grep -l 'Tor-Browser' | xargs sed -i 's/Tor-Browser/JonDoBrowser/g'
+ git grep -l 'Tor Project' | xargs sed -i 's/Tor Project/JonDos GmbH/g'
+ git grep -l 'Firefox and the Firefox logos are trademarks of the Mozilla Foundation.' | xargs sed -i 's/Firefox and the  Firefox logos are trademarks of the Mozilla Foundation./JonDoBrowser and the JonDoBrowser logos are trademarks of JonDos GmbH, Germany./g'
+ git grep -l 'Tor-Projekt' | xargs sed -i 's/Tor-Projekt/JonDos GmbH/g'
+```
+
+2. Addon Information - [install.rdf](../tree/master/src/install.rdf)  
 ```xml
  <em:name>JonDoFox</em:name>  
  <em:creator>JonDos GmbH</em:creator>  
@@ -12,10 +25,10 @@ Most of those differences are just brand-related strings.
  <em:homepageURL>https://anonymous-proxy-servers.net/en/jondofox.html</em:homepageURL>  
 ```
 
-2. Language Packs - [chrome.manifest](../tree/master/src/chrome.manifest), [chrome.manifest.jar](../tree/master/src/chrome.manifest.jar), [chrome.manifest.nojar](../tree/master/src/chrome.manifest.nojar)  
+3. Language Packs - [chrome.manifest](../tree/master/src/chrome.manifest), [chrome.manifest.jar](../tree/master/src/chrome.manifest.jar), [chrome.manifest.nojar](../tree/master/src/chrome.manifest.nojar)  
 Currently only English and German are supported by JonDoButton.  
 
-3. Proxy Preferences - [preferences.js](../tree/master/src/defaults/preferences/preferences.js)  
+4. Proxy Preferences - [preferences.js](../tree/master/src/defaults/preferences/preferences.js)  
 ```javascript
 pref("extensions.torbutton.test_url_interactive", "https://ip-check.info/?lang=__LANG__");
 ...
@@ -38,23 +51,11 @@ pref("network.proxy.backup.ftp", "127.0.0.1");
 pref("network.proxy.backup.ftp_port", 4001);
 ```
 
-4. Menu Popup Items - [popup.xul](../tree/master/src/chrome/content/popup.xul)  
+5. Menu Popup Items - [popup.xul](../tree/master/src/chrome/content/popup.xul)  
 We don't need 4 menu items, so we just delete them.  
 torbutton-new-identity, torbutton-new-circuit, torbutton-cookie-protector, torbutton-networksettings  
 
-5. Manually edit brand-related strings. - [aboutTor](../tree/master/src/chrome/content/aboutTor/), [en](../tree/master/src/chrome/locale/en), [de](../tree/master/src/chrome/locale/de)  
-
 6. Replace icons [/src/chrome/skin](../tree/master/src/chrome/skin)  
+about-wordmark.png, default256.png, tor-16.png, tor-24.png, tor-disabled-16.png, tor-disabled-24.png, tor-enabled-16.png, tor-enabled-24.png, tor-update-16.gif, tor-update-24.gif
 
-7. Other brand-related strings can be changed automatically.
-```bash
- git grep -l 'About Torbutton' | xargs sed -i 's/About Torbutton/About JonDo addon/g'
- git grep -l 'About Tor Browser' | xargs sed -i 's/About Tor Browser/About JonDoBrowser/g'
- git grep -l 'About Tor' | xargs sed -i 's/About Tor/About JonDoBrowser/g'
- git grep -l 'TorBrowser' | xargs sed -i 's/TorBrowser/JonDoBrowser/g'
- git grep -l 'Tor Browser' | xargs sed -i 's/Tor Browser/JonDoBrowser/g'
- git grep -l 'Tor-Browser' | xargs sed -i 's/Tor-Browser/JonDoBrowser/g'
- git grep -l 'Tor Project' | xargs sed -i 's/Tor Project/JonDos GmbH/g'
- git grep -l 'Firefox and the Firefox logos are trademarks of the Mozilla Foundation.' | xargs sed -i 's/Firefox and the  Firefox logos are trademarks of the Mozilla Foundation./JonDoBrowser and the JonDoBrowser logos are trademarks of JonDos GmbH, Germany./g'
- git grep -l 'Tor-Projekt' | xargs sed -i 's/Tor-Projekt/JonDos GmbH/g'
-```
+7. Manually edit brand-related strings. - [aboutTor](../tree/master/src/chrome/content/aboutTor/), [en](../tree/master/src/chrome/locale/en), [de](../tree/master/src/chrome/locale/de)  
