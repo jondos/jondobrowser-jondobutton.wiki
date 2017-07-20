@@ -1,7 +1,25 @@
+# Maintenance
+When a new release of Torbutton becomes available, we pull the change to this repository's master branch, make a new branch out of the new release, apply our patch, commit the change to the new branch and tag the commit for later use.  
+e.g. When a new release 1.9.7.4 is available, we take the following steps to update this repository.
+```bash
+git checkout -b 1.9.7.4-branch 1.9.7.4
+# apply patch (Please refer to Patching section)
+...
+git commit -m "patched some stuff"
+# tag and sign the last commit
+git tag -a "1.9.7.4-jondo" [last commit hash]
+git config --local user.signingkey [gpgkey hash]
+git tag -s "1.9.7.4-jondo" -m "patched some stuff"
+# push to remote
+git push origin 1.9.7.4-branch
+git push --tags
+```
+
+# Patching
 Differences between Jondobutton and Torbutton can easily be seen by comparing their source codes. (Please compare the same version, e.g., `git checkout 1.9.7.4` in torbutton, `git checkout 1.9.7.4-jondo` in JonDoButton)  
 Open up 'src' directories in both projects in your favorite diff viewer.  
 
-1. Most of those differences are just brand-related strings.  
+## 1. Most of those differences are just brand-related strings.  
 These strings can be changed automatically.
 ```bash
  git grep -l 'About Torbutton' | xargs sed -i 's/About Torbutton/About JonDo addon/g'
@@ -15,7 +33,7 @@ These strings can be changed automatically.
  git grep -l 'Tor-Projekt' | xargs sed -i 's/Tor-Projekt/JonDos GmbH/g'
 ```
 
-2. Addon Information - [install.rdf](../tree/master/src/install.rdf)  
+## 2. Addon Information - [install.rdf](../tree/master/src/install.rdf)  
 ```xml
  <em:name>JonDoFox</em:name>  
  <em:creator>JonDos GmbH</em:creator>  
@@ -25,10 +43,10 @@ These strings can be changed automatically.
  <em:homepageURL>https://anonymous-proxy-servers.net/en/jondofox.html</em:homepageURL>  
 ```
 
-3. Language Packs - [chrome.manifest](../tree/master/src/chrome.manifest), [chrome.manifest.jar](../tree/master/src/chrome.manifest.jar), [chrome.manifest.nojar](../tree/master/src/chrome.manifest.nojar)  
+## 3. Language Packs - [chrome.manifest](../tree/master/src/chrome.manifest), [chrome.manifest.jar](../tree/master/src/chrome.manifest.jar), [chrome.manifest.nojar](../tree/master/src/chrome.manifest.nojar)  
 Currently only English and German are supported by JonDoButton.  
 
-4. Proxy Preferences - [preferences.js](../tree/master/src/defaults/preferences/preferences.js)  
+## 4. Proxy Preferences - [preferences.js](../tree/master/src/defaults/preferences/preferences.js)  
 ```javascript
 pref("extensions.torbutton.test_url_interactive", "https://ip-check.info/?lang=__LANG__");
 ...
@@ -51,11 +69,11 @@ pref("network.proxy.backup.ftp", "127.0.0.1");
 pref("network.proxy.backup.ftp_port", 4001);
 ```
 
-5. Menu Popup Items - [popup.xul](../tree/master/src/chrome/content/popup.xul)  
+## 5. Menu Popup Items - [popup.xul](../tree/master/src/chrome/content/popup.xul)  
 We don't need 4 menu items, so we just delete them.  
 torbutton-new-identity, torbutton-new-circuit, torbutton-cookie-protector, torbutton-networksettings  
 
-6. Replace icons [/src/chrome/skin](../tree/master/src/chrome/skin)  
+## 6. Replace icons [/src/chrome/skin](../tree/master/src/chrome/skin)  
 about-wordmark.png, default256.png, tor-16.png, tor-24.png, tor-disabled-16.png, tor-disabled-24.png, tor-enabled-16.png, tor-enabled-24.png, tor-update-16.gif, tor-update-24.gif
 
-7. Manually edit brand-related strings. - [aboutTor](../tree/master/src/chrome/content/aboutTor/), [en](../tree/master/src/chrome/locale/en), [de](../tree/master/src/chrome/locale/de)  
+## 7. Manually edit brand-related strings. - [aboutTor](../tree/master/src/chrome/content/aboutTor/), [en](../tree/master/src/chrome/locale/en), [de](../tree/master/src/chrome/locale/de)  
