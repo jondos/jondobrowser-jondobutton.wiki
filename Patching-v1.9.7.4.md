@@ -1,0 +1,12 @@
+Differences between Jondobutton and Torbutton can easily be seen by comparing their source codes.  
+Open up 'src' directories in both projects in your favorite diff viewer.  
+Most of those differences are just brand-related strings.  
+
+1. install.rdf  
+`<em:name>JonDoFox</em:name>
+<em:creator>JonDos GmbH</em:creator>
+<em:id>info@jondos.de</em:id>
+<em:version>1.9.7.4</em:version>
+	...
+<em:homepageURL>https://anonymous-proxy-servers.net/en/jondofox.html</em:homepageURL>`
+        
