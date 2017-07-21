@@ -14,6 +14,7 @@ git tag -s "1.9.7.4-jondo" -m "patched some stuff"
 git push origin 1.9.7.4-branch
 git push --tags
 ```
+For more information on updating this repository, please refer to this [wiki page](https://github.com/jondos/jondobrowser-build/wiki/How-to-tag-and-sign-a-commit).  
 
 # 2. Patching
 Differences between Jondobutton and Torbutton can easily be seen by comparing their source codes. (Please compare the same version, e.g., `git checkout 1.9.7.4` in torbutton, `git checkout 1.9.7.4-jondo` in JonDoButton)  
