@@ -77,27 +77,3 @@ torbutton-new-identity, torbutton-new-circuit, torbutton-cookie-protector, torbu
 about-wordmark.png, default256.png, tor-16.png, tor-24.png, tor-disabled-16.png, tor-disabled-24.png, tor-enabled-16.png, tor-enabled-24.png, tor-update-16.gif, tor-update-24.gif
 
 ## Manually edit brand-related strings. - [aboutTor](../tree/master/src/chrome/content/aboutTor/), [en](../tree/master/src/chrome/locale/en), [de](../tree/master/src/chrome/locale/de)  
-
-# 3. Development/Deploying  
-## Development  
-Currently this repository has only master branch.  
-When a new version of torbutton is released, there are 2 ways to update this repository.  
-You can compare the last 2 versions of torbutton and manually make that changes to this master branch.  
-Or you can merge the torbutton's master branch to this repository's master branch and create a new workspace branch to work and apply patch.  
-## Before deploying  
-After patch, **PLEASE TAG IT** so that it can be used in jondobrowser-build.  
-Currently, jondobrowser-build uses "1.9.7.4-jondo" tag to build JonDoBrowser, because Torbrowser uses Torbutton-1.9.7.4.  
-This version may change in future releases, so keep in mind that tagname should also change according to this version.  
-For example, if Torbrowser 8.0 uses Torbutton 2.0.0.0, then changes should be tagged as 2.0.0.0-jondo.  
-This version can be obtained in torbutton's [config](https://gitweb.torproject.org/builders/tor-browser-build.git/tree/projects/torbutton/config) file.  
-## Deploying  
-If you want to test the changes quickly, you don't need to go through tag and build.  
-Just zip the files and directories inside `src` directory. (Don't use .tar.gz)  
-And change its filename to `info@jondos.de.xpi`.  
-Now copy this file into the following directories in local JonDoBrowser.  
-For Windows and Linux,  
-`[JonDoBrowser installation directory]/Browser/JonDo/`  
-`[JonDoBrowser installation directory]/Browser/JonDoBrowser/Data/Browser/profile.default/extensions/`  
-For OSX,  
-`[JonDoBrowser app bundle directory]/Contents/MacOS/JonDo/`  
-`[JonDoBrowser app bundle directory]/Contents/Resources/distribution/extensions/`  
