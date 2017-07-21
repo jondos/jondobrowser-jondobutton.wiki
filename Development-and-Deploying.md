@@ -9,6 +9,7 @@ Currently, jondobrowser-build uses "1.9.7.4-jondo" tag to build JonDoBrowser, be
 This version may change in future releases, so keep in mind that tagname should also change according to this version.  
 For example, if Torbrowser 8.0 uses Torbutton 2.0.0.0, then changes should be tagged as 2.0.0.0-jondo.  
 This version can be obtained in torbutton's [config](https://gitweb.torproject.org/builders/tor-browser-build.git/tree/projects/torbutton/config) file.  
+For more information on updating this repository, please refer to this [wiki page](https://github.com/jondos/jondobrowser-build/wiki/How-to-tag-and-sign-a-commit).  
 ## Deploying  
 If you want to test the changes quickly, you don't need to go through tag and build.  
 Just zip the files and directories inside `src` directory. (Don't use .tar.gz)  
