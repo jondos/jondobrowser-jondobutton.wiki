@@ -47,28 +47,8 @@ These strings can be changed automatically.
 ## Language Packs - [chrome.manifest](../tree/master/src/chrome.manifest), [chrome.manifest.jar](../tree/master/src/chrome.manifest.jar), [chrome.manifest.nojar](../tree/master/src/chrome.manifest.nojar)  
 Currently only English and German are supported by JonDoButton.  
 
-## Proxy Preferences - [preferences.js](../tree/master/src/defaults/preferences/preferences.js)  
-```javascript
-pref("extensions.torbutton.test_url_interactive", "https://ip-check.info/?lang=__LANG__");
-...
-pref("extensions.torbutton.use_nontor_proxy",true);
-...
-pref("network.proxy.type", 1);
-pref("network.proxy.ssl", "127.0.0.1");
-pref("network.proxy.ssl_port", 4001);
-pref("network.proxy.socks", "127.0.0.1");
-pref("network.proxy.socks_port", 4001);
-pref("network.proxy.http", "127.0.0.1");
-pref("network.proxy.http_port", 4001);
-pref("network.proxy.ftp", "127.0.0.1");
-pref("network.proxy.ftp_port", 4001);
-pref("network.proxy.backup.ssl", "127.0.0.1");
-pref("network.proxy.backup.ssl_port", 4001);
-pref("network.proxy.backup.socks", "127.0.0.1");
-pref("network.proxy.backup.socks_port", 4001);
-pref("network.proxy.backup.ftp", "127.0.0.1");
-pref("network.proxy.backup.ftp_port", 4001);
-```
+## Proxy Preferences
+This part is removed from jondobutton and moved to jondoswitcher.  
 
 ## Menu Popup Items - [popup.xul](../tree/master/src/chrome/content/popup.xul)  
 We don't need 4 menu items, so we just delete them.  
