@@ -7,17 +7,16 @@ git checkout -b 1.9.7.4-branch 1.9.7.4
 ...
 git commit -m "patched some stuff"
 # tag and sign the last commit
-git tag -a "1.9.7.4-jondo" [last commit hash]
 git config --local user.signingkey [gpgkey hash]
-git tag -s "1.9.7.4-jondo" -m "patched some stuff"
+git tag -s "1.9.7.4jondo1" -f
 # push to remote
 git push origin 1.9.7.4-branch
-git push --tags
+git push --tags -f
 ```
 For more information on updating this repository, please refer to this [wiki page](https://github.com/jondos/jondobrowser-build/wiki/How-to-tag-and-sign-a-commit).  
 
 # 2. Patching
-Differences between Jondobutton and Torbutton can easily be seen by comparing their source codes. (Please compare the same version, e.g., `git checkout 1.9.7.4` in torbutton, `git checkout 1.9.7.4-jondo` in JonDoButton)  
+Differences between Jondobutton and Torbutton can easily be seen by comparing their source codes. (Please compare the same version, e.g., `git checkout 1.9.7.4` in torbutton, `git checkout 1.9.7.4jondo1` in JonDoButton)  
 Open up 'src' directories in both projects in your favorite diff viewer.  
 
 ## Most of those differences are just brand-related strings.  
@@ -39,7 +38,7 @@ These strings can be changed automatically.
  <em:name>JonDoFox</em:name>  
  <em:creator>JonDos GmbH</em:creator>  
  <em:id>info@jondos.de</em:id>  
- <em:version>1.9.7.4</em:version>  
+ <em:version>1.9.7.4jondo1</em:version>  
 	...  
  <em:homepageURL>https://anonymous-proxy-servers.net/en/jondofox.html</em:homepageURL>  
 ```
